@@ -136,7 +136,7 @@ section { padding:92px 0; }
   background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent 75%); filter:blur(7px); }
 html[data-theme="light"] .portrait-wrap::after { background:radial-gradient(closest-side, rgba(20,30,60,.28), transparent 75%); }
 .portrait-wrap.is-placeholder::before, .portrait-wrap.is-placeholder::after { display:none; }
-.portrait { position:relative; z-index:1; max-width:500px; width:100%; filter:drop-shadow(0 22px 44px rgba(0,0,0,.6)); }
+.portrait { position:relative; z-index:1; max-width:500px; width:100%; height:auto; filter:drop-shadow(0 22px 44px rgba(0,0,0,.6)); }
 .portrait-ph { position:relative; z-index:1; width:100%; max-width:420px; aspect-ratio:4/3; border:1px solid hsl(var(--border-2)); border-radius:12px;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:hsl(var(--surface)); }
 .portrait-ph .mono-mark { font-family:var(--font-display); font-weight:700; font-size:2.6rem; color:hsl(var(--cobalt)); letter-spacing:.04em; }
