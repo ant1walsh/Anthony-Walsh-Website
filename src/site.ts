@@ -67,12 +67,12 @@ const TESTIMONIALS = [
 // thumb: optional path to a real cover image; if absent, an on-brand cover is generated.
 const BLOG = [
   { title:"The Rise of Hybrid Inference Deployments", url:"https://www.linkedin.com/pulse/rise-hybrid-inference-deployments-anthony-walsh-aswmc/", topic:"ai & ml", glyph:"⌬", thumb:"/the-rise-of-hybrid-inference-deployments.jpeg" },
-  { title:"The Dangers of Data Egress and Ingress for LLM Usage", url:"https://www.linkedin.com/pulse/dangers-data-egress-ingress-llm-usage-anthony-walsh-dr3vc/", topic:"data governance", glyph:"▤", thumb:"/the-dangers-of-data-egress-and-ingress-for-llm-usage.png" },
+  { title:"The Dangers of Data Egress and Ingress for LLM Usage", url:"https://www.linkedin.com/pulse/dangers-data-egress-ingress-llm-usage-anthony-walsh-dr3vc/", topic:"data governance", glyph:"▤", thumb:"/the-dangers-of-data-egress-and-ingress-for-llm-usage.webp" },
   { title:"How AI Apps Use and Misuse Your Data", url:"https://www.linkedin.com/pulse/how-ai-apps-use-misuse-your-data-anthony-walsh-5tcjc/", topic:"data governance", glyph:"◇", thumb:"/how-ai-apps-use-and-misuse-your-data.png" },
-  { title:"Ethical AI Policies and Their Unintended Consequences", url:"https://www.linkedin.com/pulse/ethical-ai-policies-unintended-consequences-anthony-walsh-1xa9c/", topic:"data governance", glyph:"⌗", thumb:"/ethical-ai-policies-and-their-unintended-consequences.png" },
+  { title:"Ethical AI Policies and Their Unintended Consequences", url:"https://www.linkedin.com/pulse/ethical-ai-policies-unintended-consequences-anthony-walsh-1xa9c/", topic:"data governance", glyph:"⌗", thumb:"/ethical-ai-policies-and-their-unintended-consequences.webp" },
   { title:"How to Improve LLM Outputs with AI Agents for RAG", url:"https://www.linkedin.com/pulse/how-optimize-llm-performance-agents-anthony-walsh-tilwf/", topic:"ai & ml", glyph:"✦", thumb:"/how-to-improve-llm-outputs-with-ai-agents-for-rag.png" },
   { title:"5 Product Marketing Programs that Add Immediate Value", url:"https://www.linkedin.com/pulse/5-product-marketing-programs-add-immediate-value-anthony-walsh-1c/", topic:"pmm", glyph:"◆", thumb:"/5-product-marketing-programs-that-add-immediate-value.jpeg" },
-  { title:"10 Dos and Don'ts of Drafting Positioning Statements", url:"https://www.linkedin.com/pulse/10-dos-donts-drafting-positioning-statements-anthony-walsh/", topic:"pmm", glyph:"⚑", thumb:"/10-dos-and-donts-of-drafting-positioning-statements.png" },
+  { title:"10 Dos and Don'ts of Drafting Positioning Statements", url:"https://www.linkedin.com/pulse/10-dos-donts-drafting-positioning-statements-anthony-walsh/", topic:"pmm", glyph:"⚑", thumb:"/10-dos-and-donts-of-drafting-positioning-statements.webp" },
   { title:"40 Things To Do For Your Next B2B Software Launch", url:"https://www.linkedin.com/pulse/40-things-do-your-upcoming-b2b-software-launch-anthony-walsh/", topic:"pmm", glyph:"▸", thumb:"/40-things-to-do-for-your-next-b2b-software-launch.png" },
   { title:"Q&A with Bitboundaire", url:"https://youtu.be/T5lnVUNiVYY", topic:"pmm", glyph:"▶", thumb:"", video:"T5lnVUNiVYY" },
 ];
@@ -193,7 +193,7 @@ const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(
 function homePage() {
   const stats = STATS.map((s,i)=>`
     <div class="stat-card reveal" style="transition-delay:${i*90}ms">
-      <div class="stat-num" data-count="${s.num}" data-prefix="${s.prefix||''}" data-suffix="${s.suffix||''}">${s.prefix||''}0${s.suffix||''}</div>
+      <div class="stat-num" data-count="${s.num}" data-prefix="${s.prefix||''}" data-suffix="${s.suffix||''}">${s.prefix||''}${s.num}${s.suffix||''}</div>
       <div class="stat-label">${s.label}</div>
     </div>`).join('');
   const tl = TIMELINE.map(t=>`
@@ -219,7 +219,7 @@ function homePage() {
         </div>
         <div class="hero-photo-col reveal">
           <div class="portrait-wrap" id="portraitWrap">
-            <img class="portrait" id="heroPortrait" src="/anthony-portrait.png" alt="Anthony Walsh speaking at a conference" onerror="portraitFailed()" />
+            <img class="portrait" id="heroPortrait" src="/anthony-portrait.webp" width="1100" height="735" fetchpriority="high" decoding="async" alt="Anthony Walsh speaking at a conference" onerror="portraitFailed()" />
           </div>
         </div>
       </div>
@@ -476,6 +476,29 @@ export function routeTitle(path){
   if(path.startsWith('/projects/')){ const p=PROJECTS.find(x=>x.slug===path.split('/projects/')[1]); return p ? (p.title+" — Anthony Walsh") : BASE_TITLE; }
   return PAGE_TITLES[path] || BASE_TITLE;
 }
+const BASE_DESC = "Anthony Walsh is a technical product marketer directing go-to-market strategy for AI infrastructure and applications.";
+const PAGE_DESCS = {
+  "/": BASE_DESC,
+  "/projects": "Twelve product marketing case studies across AI infrastructure and enterprise software — the strategy, execution, and measured impact behind each.",
+  "/ai-agents": "Open-source AI agents built for product marketing teams — ICP analysis, positioning copy, and customer stories, running on n8n and Google Gemini.",
+  "/blog": "Writing on AI infrastructure, data governance, and the product marketing profession by Anthony Walsh.",
+  "/resume": "Ten years of product marketing across Meta, Atlassian, SalesIntel, and pre-IPO AI startups. Preview the resume or download the PDF.",
+  "/contact": "Book a GTM audit with Anthony Walsh, or reach out on LinkedIn, GitHub, or email.",
+};
+function clip(str, max){
+  if(str.length <= max) return str;
+  const cut = str.slice(0, max);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:—-]$/,'') + '…';
+}
+export function routeDescription(path){
+  if(path.startsWith('/projects/')){
+    const p = PROJECTS.find(x=>x.slug===path.split('/projects/')[1]);
+    if(!p) return BASE_DESC;
+    const first = String(p.impact).split('. ')[0].replace(/\s+/g,' ').trim();
+    return clip(`${p.metric} · ${p.subtitle} at ${p.company}. ${first}.`, 150);
+  }
+  return PAGE_DESCS[path] || BASE_DESC;
+}
 export function renderRoute(path){
   if(path.startsWith('/projects/')) return projectDetailPage(path.split('/projects/')[1]);
   return (ROUTES[path]||homePage)();
@@ -567,7 +590,7 @@ function animateCounters() {
       requestAnimationFrame(step);
     });
   }, {threshold:.5});
-  document.querySelectorAll('[data-count]').forEach(n=>obs.observe(n));
+  document.querySelectorAll('[data-count]').forEach(n=>{ n.textContent=(n.dataset.prefix||'')+'0'+(n.dataset.suffix||''); obs.observe(n); });
 }
 function typeTerminal() {
   const body=document.getElementById('termBody'); if(!body) return;
