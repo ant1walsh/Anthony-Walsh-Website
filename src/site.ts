@@ -290,7 +290,7 @@ function projectDetailPage(slug) {
     {id:"solution",t:"solution",c:`<ul>${p.solution.map(s=>`<li>${s}</li>`).join('')}</ul>`},
     {id:"impact",t:"impact",c:`<p>${p.impact.split("\n\n").join("</p><p>")}</p>`},
   ];
-  const nav = secs.map(s=>`<a href="#detail-${s.id}" data-sec="${s.id}">${s.t}</a>`).join('');
+  const nav = secs.map(s=>`<a href="#detail-${s.id}" data-sec="${s.id}">${s.t}</a>`).join('\n');
   const body = secs.map(s=>`<div class="detail-section reveal" id="detail-${s.id}"><h2>${s.t}</h2>${s.c}</div>`).join('');
   return `<div class="page">
   <section class="detail-hero">
@@ -338,7 +338,8 @@ function aiPage() {
         <b class="accent">▸ sample preview.</b> The samples below are examples of the agent’s output — written to spec, but not live generations. The production agent runs on n8n + Google Gemini + Gmail: it reads your form fields and parses documents, filters any banned words, and emails the user a Markdown file with product messaging. <a href="https://github.com/ant1walsh/Product-Positioning-Generator" target="_blank" rel="noopener">See the workflow on GitHub ↗</a>
       </div>
       <div class="demo reveal">
-        <div class="demo-head"><span class="dots"><i></i><i></i><i></i></span><span class="fn">product_positioning_generator.json</span><span class="live"><span class="pulse"></span>sample</span></div>
+        <div class="demo-head"><span class="dots"><i></i><i></i><i></i></span>
+          <span class="fn">product_positioning_generator.json</span>\n          <span class="live"><span class="pulse"></span>sample</span></div>
         <div class="mode-tabs" id="modeTabs">
           <button data-mode="product" class="active">◇ new product launch</button>
           <button data-mode="feature">⚑ feature release</button>
@@ -359,14 +360,14 @@ function blogThumb(item, hue) {
   const tag=`<span class="bt-tag">${esc(item.topic)}</span>`;
   if(item.video) return `<div class="blog-thumb img yt">
       <img src="https://img.youtube.com/vi/${item.video}/maxresdefault.jpg" alt="${esc(item.title)}" loading="lazy" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${item.video}/hqdefault.jpg';" />
-      <span class="play-badge">▶</span>${tag}</div>`;
+      <span class="play-badge">▶</span>\n      ${tag}</div>`;
   if(item.thumb) return `<div class="blog-thumb img" style="background-image:url('${item.thumb}')">${tag}</div>`;
   return `<div class="blog-thumb gen" style="--h:${hue}"><span class="bt-glyph">${item.glyph||'◇'}</span>${tag}</div>`;
 }
 function blogTile(item,i) {
   return `<a class="blog-tile" href="${item.url}" target="_blank" rel="noopener" title="${esc(item.title)}" style="animation:fadePage .45s var(--ease) ${i*40}ms both">
     ${blogThumb(item, BLOG_HUES[i%BLOG_HUES.length])}
-    <div class="bt-body"><h3>${item.title}</h3><span class="bt-read">${item.video?'watch on youtube':'read on linkedin'} ${I.arrowUR}</span></div>
+    <div class="bt-body"><h3>${item.title}</h3>\n    <span class="bt-read">${item.video?'watch on youtube':'read on linkedin'} ${I.arrowUR}</span></div>
   </a>`;
 }
 function blogPage() {
@@ -383,7 +384,7 @@ function blogPage() {
     <div class="wrap">
       <div class="filter-row reveal" id="blogFilters"></div>
       <div class="result-count" id="blogCount">> ${BLOG.length} posts</div>
-      <div class="blog-grid" id="blogGrid">${BLOG.map((p,i)=>blogTile(p,i)).join('')}</div>
+      <div class="blog-grid" id="blogGrid">${BLOG.map((p,i)=>blogTile(p,i)).join('\n')}</div>
     </div>
   </section></div>`;
 }
@@ -401,7 +402,7 @@ function drawBlog() {
   const grid=document.getElementById('blogGrid'), rc=document.getElementById('blogCount'); if(!grid) return;
   const list=BLOG.filter(p=> blogCat==='All' || p.topic===blogCat);
   if(rc) rc.textContent=`> ${list.length} ${list.length===1?'post':'posts'}${blogCat!=='All'?' · '+blogCat:''}`;
-  grid.innerHTML = list.length ? list.map((p,i)=>blogTile(p,i)).join('')
+  grid.innerHTML = list.length ? list.map((p,i)=>blogTile(p,i)).join('\n')
     : `<div class="empty" style="grid-column:1/-1">no posts in this category yet.</div>`;
 }
 
@@ -534,7 +535,7 @@ function setActiveNav(path) {
 }
 function buildNav() {
   const nl=document.getElementById('navLinks'), mm=document.getElementById('mobileMenu');
-  const items = NAV.map(n=>`<a href="${n.path}" data-path="${n.path}">${n.label}</a>`).join('');
+  const items = NAV.map(n=>`<a href="${n.path}" data-path="${n.path}">${n.label}</a>`).join('\n');
   nl.innerHTML=items; mm.innerHTML=items;
 }
 
@@ -667,7 +668,7 @@ function drawProjects() {
 function pcardsHTML(list){
   return list.map((p,i)=>`
     <a class="pcard" href="/projects/${p.slug}" style="animation:fadePage .45s var(--ease) ${i*35}ms both">
-      <div class="top"><span class="co co-${p.company}">${p.company}</span><span class="idx">${String(i+1).padStart(2,'0')}</span></div>
+      <div class="top"><span class="co co-${p.company}">${p.company}</span>\n        <span class="idx">${String(i+1).padStart(2,'0')}</span></div>
       <h3>${p.title}</h3>
       <div class="sub">${p.subtitle}</div>
       <div class="metric">${I.bolt} ${p.metric}</div>

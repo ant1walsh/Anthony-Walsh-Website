@@ -29,7 +29,7 @@ const esc = (t) => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replac
 const navItems = (path) => NAV.map(n => {
   const active = n.path === path || (n.path !== '/' && path.startsWith(n.path));
   return `<a href="${n.path}" data-path="${n.path}"${active ? ' class="active"' : ''}>${n.label}</a>`;
-}).join('');
+}).join('\n');
 
 function pageHTML(path) {
   let body = SHELL_HTML
