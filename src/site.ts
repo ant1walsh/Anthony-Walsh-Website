@@ -584,13 +584,17 @@ function animateCounters() {
     entries.forEach(e=>{
       if(!e.isIntersecting) return; const node=e.target; obs.unobserve(node);
       const target=parseFloat(node.dataset.count), pre=node.dataset.prefix||'', suf=node.dataset.suffix||'';
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ node.textContent=pre+target+suf; return; }
       const dur=1400, start=performance.now();
       const step=(t)=>{ const p=Math.min(1,(t-start)/dur); const eased=1-Math.pow(1-p,3);
         node.textContent=pre+Math.round(eased*target)+suf; if(p<1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     });
   }, {threshold:.5});
-  document.querySelectorAll('[data-count]').forEach(n=>{ n.textContent=(n.dataset.prefix||'')+'0'+(n.dataset.suffix||''); obs.observe(n); });
+  // Leave the real value in the DOM until the animation actually starts: the
+  // first frame writes 0, so it still counts up. Zeroing at boot made crawlers
+  // (which run JS but never scroll) capture 0 for every stat.
+  document.querySelectorAll('[data-count]').forEach(n=>obs.observe(n));
 }
 function typeTerminal() {
   const body=document.getElementById('termBody'); if(!body) return;
